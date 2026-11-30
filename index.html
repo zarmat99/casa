@@ -56,7 +56,16 @@
     font: 500 13px/1.35 var(--carattere); color: var(--tenue); padding: 8px 16px; text-align: center; border-radius: 18px;
     width: max-content; max-width: calc(100vw - 24px); pointer-events: none; }
   #suggerimento-editor { bottom: calc(150px + env(safe-area-inset-bottom)); color: var(--testo); }
-  #caricamento { position: fixed; inset: 0; display: grid; place-items: center; color: var(--tenue); font: 500 15px/1 var(--carattere); }
+  /* Il caricamento iniziale (30/11): copre tutto finché casa, mobili e salvataggi non sono pronti, poi sfuma */
+  #caricamento { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 22px; padding: 24px; background: var(--fondo); text-align: center; transition: opacity .35s ease; }
+  #caricamento.finito { opacity: 0; pointer-events: none; }
+  .logo-caricamento { width: 96px; height: 96px; border-radius: 22%; box-shadow: 0 8px 28px rgba(0, 0, 0, .10); }
+  .barra-caricamento { width: min(240px, 64vw); height: 6px; border-radius: 3px; background: #d8d6d0; overflow: hidden; }
+  #riempimento { width: 0; height: 100%; border-radius: inherit; background: #1d1d1f; transition: width .4s ease; }
+  #testo-caricamento { margin-top: -10px; min-height: 1.35em; max-width: 320px; color: var(--tenue);
+    font: 500 14px/1.35 var(--carattere); font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { #caricamento, #riempimento { transition: none; } }
   /* Editor: la barra degli strumenti sopra le stanze; il mobile scelto o il pannello delle finiture prendono il posto
      di tutte e due. */
   #barra-editor { bottom: calc(50px + max(14px, env(safe-area-inset-bottom))); justify-content: center; }
@@ -215,7 +224,12 @@
 <div id="suggerimento" class="pillola" hidden>Trascina per guardarti intorno<br>Doppio tocco sul pavimento per spostarti<br>Tocca una porta per aprirla o chiuderla</div>
 <div id="suggerimento-editor" class="pillola" hidden>Tocca un mobile per sceglierlo, poi trascinalo<br>Un dito gira la stanza, due dita avvicinano</div>
 <div class="barra" id="basso" role="group" aria-label="Stanze"></div>
-<div id="caricamento">Carico la casa…</div>
+<div id="caricamento" role="status" aria-live="polite">
+  <img class="logo-caricamento" src="icone/icon-512.png" alt="">
+  <div class="barra-caricamento" id="barra-caricamento"><div id="riempimento"></div></div>
+  <div id="testo-caricamento">Carico la casa…</div>
+  <button class="comando primario" id="ricarica" hidden>Ricarica</button>
+</div>
 <script type="module" src="./visore.min.js"></script>
 </body>
 </html>
