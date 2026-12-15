@@ -115,6 +115,10 @@
   .testa-scelta .posizione { color: #0a5fd6; font-weight: 600; }
   .testa-scelta .attenzione { color: #d70015; font-weight: 600; }
   .comandi { display: flex; align-items: center; gap: 14px; }
+  /* i piani di una cosa da appoggiare: «↓ Giù, a 10 cm», «↑ Su, a 76 cm» */
+  .piani { display: flex; gap: 6px; }
+  .piani[hidden], .piani [hidden] { display: none; }
+  .piani .comando { flex: 1; white-space: nowrap; }
   .comando { border: 0; background: #ececee; color: var(--testo); font: 600 14px/1 var(--carattere); padding: 11px 13px; border-radius: 999px;
     touch-action: manipulation; -webkit-touch-callout: none; }
   .comando.primario { background: #1d1d1f; color: #fff; }
